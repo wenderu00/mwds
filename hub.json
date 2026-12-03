@@ -1,0 +1,7 @@
+{
+  "status": "no-ar",
+  "nome": "@mw/ui",
+  "descricao": "Design system pessoal: visual de terminal, componentes React com Tailwind v4 e Radix, distribuídos pelo registry do shadcn.",
+  "tags": ["design system", "componentes"],
+  "slug": "mwds"
+}
