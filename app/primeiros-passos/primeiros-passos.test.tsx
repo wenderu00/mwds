@@ -16,9 +16,9 @@ const steps = ["requisitos", "criar-projeto", "tokens", "modo-estrito", "tema", 
 
 const registry = buildRegistry();
 const itemNames = new Set(registry.items.map((item) => item.name));
-const workflow = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../../.github/workflows/pages.yml"), "utf8");
+const workflow = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../../.github/workflows/ci.yml"), "utf8");
 const productionUrl = workflow.match(/REGISTRY_URL:\s*(\S+)/)?.[1];
-if (!productionUrl) throw new Error("REGISTRY_URL não encontrada em .github/workflows/pages.yml");
+if (!productionUrl) throw new Error("REGISTRY_URL não encontrada em .github/workflows/ci.yml");
 
 function commands() {
   const { container, unmount } = render(<GettingStartedPage />);

@@ -3,7 +3,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
-# Vazios por padrão (raiz). O workflow docker.yml passa /mwds para a imagem da VPS.
+# Vazios por padrão: o site fica na raiz de https://mwds.marciowendell.com.br.
 # Com BASE_PATH, o build exige REGISTRY_URL (ver scripts/build-registry.ts).
 ARG BASE_PATH=""
 ARG REGISTRY_URL=""
