@@ -1,6 +1,6 @@
 name: Docker image
 
-# Gera ghcr.io/wenderu00/mwds:latest para a VPS, onde o site mora em /mwds/
+# Gera ghcr.io/wenderu00/mwds:latest para a VPS, onde o site fica na raiz de https://mwds.marciowendell.com.br
 # (as rotas ficam no repo wenderu00/vps). Se os secrets da VPS existirem, já atualiza lá.
 # Secrets: VPS_HOST, VPS_USER, VPS_SSH_KEY
 on:
@@ -31,10 +31,9 @@ jobs:
         with:
           context: .
           push: true
-          # BASE_PATH igual ao handle_path no Caddyfile do repo vps. O registry continua apontando
-          # para o GitHub Pages, que é o endereço oficial (HTTPS) de quem instala os componentes.
+          # Sem BASE_PATH: o site fica na raiz do subdomínio. O registry continua apontando para o
+          # GitHub Pages, que é o endereço oficial de quem instala os componentes.
           build-args: |
-            BASE_PATH=/mwds
             REGISTRY_URL=https://wenderu00.github.io/mwds
           # :sha-<commit> fica no ghcr para rollback (troque :latest por ela no compose da VPS).
           tags: |
