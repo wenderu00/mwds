@@ -1,1 +1,1 @@
-export const publishedRegistryUrl = "https://wenderu00.github.io/mwds";
+export const publishedRegistryUrl = "https://mwds.marciowendell.com.br";

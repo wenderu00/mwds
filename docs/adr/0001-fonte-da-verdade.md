@@ -4,7 +4,7 @@ Status: aceito
 
 ## Contexto
 
-A identidade visual já existe em https://wenderu00.github.io (repositório `wenderu00/wenderu00.github.io`, Next 16.4, React 19.3, Tailwind v4). O DS precisa reproduzi-la e estendê-la para sistemas, sem reinventar.
+A identidade visual já existe em https://marciowendell.com.br (repositório `wenderu00/wenderu00.github.io`, Next 16.4, React 19.3, Tailwind v4). O DS precisa reproduzi-la e estendê-la para sistemas, sem reinventar.
 
 O código do portfólio diverge do prompt em alguns pontos:
 

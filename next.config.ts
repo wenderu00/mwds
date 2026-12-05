@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// O GitHub Pages serve o site em /mwds; localmente BASE_PATH fica vazio.
+// Vazio: o site fica na raiz de https://mwds.marciowendell.com.br. BASE_PATH só para subcaminhos.
 const basePath = process.env.BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {

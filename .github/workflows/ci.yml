@@ -1,4 +1,4 @@
-name: GitHub Pages
+name: CI e release
 
 on:
   push:
@@ -8,10 +8,9 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
-# PRs e branches só validam; publicar fica para o main, um deploy por vez.
+# PRs e branches só validam; o release fica para o main, um por vez. O site em si vai para a VPS
+# pelo docker.yml (https://mwds.marciowendell.com.br).
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || (github.ref == 'refs/heads/main' && 'pages' || format('ref-{0}', github.ref)) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -31,12 +30,7 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          BASE_PATH: /mwds
-          REGISTRY_URL: https://wenderu00.github.io/mwds
-      - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        with:
-          path: out
+          REGISTRY_URL: https://mwds.marciowendell.com.br
 
   # Axe com contraste real e regressão visual, no container do Playwright para a renderização
   # ser sempre a mesma. As capturas de referência vêm do workflow atualizar-capturas.
@@ -83,21 +77,9 @@ jobs:
           until curl -fs http://localhost:4400/r/marcio-tokens.json > /dev/null; do sleep 1; done
       - run: npm run smoke
 
-  deploy:
-    needs: [build, qualidade, consumidor]
-    # O workflow_dispatch numa branch (disparado pelo atualizar-capturas) só valida, não publica.
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-
   # Publica a versão como assets imutáveis: quem instala por esta URL não recebe mudanças da main.
   release:
-    needs: deploy
+    needs: [build, qualidade, consumidor]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
@@ -121,7 +103,7 @@ jobs:
       - if: steps.versao.outputs.existe == 'false'
         run: npm run registry:build
         env:
-          REGISTRY_URL: https://wenderu00.github.io/mwds
+          REGISTRY_URL: https://mwds.marciowendell.com.br
           REGISTRY_ITEMS_URL: https://github.com/${{ github.repository }}/releases/download/${{ steps.versao.outputs.tag }}
       - if: steps.versao.outputs.existe == 'false'
         name: Cria o release

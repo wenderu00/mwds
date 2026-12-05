@@ -27,7 +27,7 @@ describe("avaliarVersao", () => {
   });
 
   it("reconhece a URL do Pages como sem versão fixa", () => {
-    const config = JSON.stringify({ registries: { "@marcio": "https://wenderu00.github.io/mwds/r/{name}.json" } });
+    const config = JSON.stringify({ registries: { "@marcio": "https://mwds.marciowendell.com.br/r/{name}.json" } });
     expect(avaliarVersao(config, releases)).toEqual({ estado: "sem-versao", ultima: "v0.23.0" });
   });
 
@@ -67,7 +67,7 @@ describe("textoDaIssue", () => {
   });
 
   it("explica como fixar a versão no sistema sem versão fixa", () => {
-    const issue = textoDaIssue(avaliarVersao(JSON.stringify({ registries: { "@marcio": "https://wenderu00.github.io/mwds/r/{name}.json" } }), releases))!;
+    const issue = textoDaIssue(avaliarVersao(JSON.stringify({ registries: { "@marcio": "https://mwds.marciowendell.com.br/r/{name}.json" } }), releases))!;
     expect(issue.titulo).toBe("@mw/ui: fixar a versão (última: v0.23.0)");
     expect(issue.corpo).toContain("releases/download/v0.23.0/{name}.json");
     expect(issue.corpo).toContain("components.json");

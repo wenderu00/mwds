@@ -31,10 +31,9 @@ jobs:
         with:
           context: .
           push: true
-          # Sem BASE_PATH: o site fica na raiz do subdomínio. O registry continua apontando para o
-          # GitHub Pages, que é o endereço oficial de quem instala os componentes.
+          # Sem BASE_PATH: o site fica na raiz do subdomínio, que também é o endereço do registry.
           build-args: |
-            REGISTRY_URL=https://wenderu00.github.io/mwds
+            REGISTRY_URL=https://mwds.marciowendell.com.br
           # :sha-<commit> fica no ghcr para rollback (troque :latest por ela no compose da VPS).
           tags: |
             ghcr.io/wenderu00/mwds:latest
