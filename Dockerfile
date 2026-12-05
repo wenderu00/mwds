@@ -10,8 +10,9 @@ ARG REGISTRY_URL=""
 ENV BASE_PATH=$BASE_PATH
 ENV REGISTRY_URL=$REGISTRY_URL
 RUN npm run build
+# .gz ao lado de cada arquivo de texto, servidos pelo gzip_static do nginx.
+RUN find out -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' -o -name '*.txt' -o -name '*.json' -o -name '*.svg' \) -size +1k -exec gzip -9 -k {} +
 
-FROM caddy:2-alpine
-COPY docker/Caddyfile /etc/caddy/Caddyfile
-COPY --from=build /app/out /srv
-EXPOSE 80
+FROM nginx:stable-alpine-slim
+COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/out /usr/share/nginx/html
