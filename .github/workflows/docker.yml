@@ -36,7 +36,10 @@ jobs:
           build-args: |
             BASE_PATH=/mwds
             REGISTRY_URL=https://wenderu00.github.io/mwds
-          tags: ghcr.io/wenderu00/mwds:latest
+          # :sha-<commit> fica no ghcr para rollback (troque :latest por ela no compose da VPS).
+          tags: |
+            ghcr.io/wenderu00/mwds:latest
+            ghcr.io/wenderu00/mwds:sha-${{ github.sha }}
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
           cache-from: type=gha
