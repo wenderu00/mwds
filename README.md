@@ -2,7 +2,7 @@
 
 Design system pessoal de Márcio Wendell. Visual de terminal: fundo preto, um único amarelo elétrico (`#ece41f`) como destaque e muito texto monoespaçado. Tema escuro por padrão, tema claro acessível, componentes em React com Tailwind CSS v4 e Radix UI, distribuídos pelo registry do shadcn.
 
-A fonte da verdade da identidade é o portfólio em [wenderu00.github.io](https://wenderu00.github.io).
+A fonte da verdade da identidade é o portfólio em [marciowendell.com.br](https://marciowendell.com.br).
 
 ## Sumário
 
@@ -16,12 +16,12 @@ A fonte da verdade da identidade é o portfólio em [wenderu00.github.io](https:
 
 ## Instalar num projeto novo
 
-O passo a passo completo, testado num projeto criado do zero, está em [Primeiros passos](https://wenderu00.github.io/mwds/primeiros-passos/): requisitos, tokens, tema sem piscar, primeiro componente, primeiro bloco, como atualizar e como aplicar sem o CLI. O tom dos textos, os rótulos, as mensagens de erro e os formatos pt-BR estão em [Escrita](https://wenderu00.github.io/mwds/escrita/).
+O passo a passo completo, testado num projeto criado do zero, está em [Primeiros passos](https://mwds.marciowendell.com.br/primeiros-passos/): requisitos, tokens, tema sem piscar, primeiro componente, primeiro bloco, como atualizar e como aplicar sem o CLI. O tom dos textos, os rótulos, as mensagens de erro e os formatos pt-BR estão em [Escrita](https://mwds.marciowendell.com.br/escrita/).
 
 O essencial são dois comandos. Uma vez por projeto, para criar o `components.json` com o namespace `@marcio`, as fontes, o `cn` e os tokens:
 
 ```bash
-npx shadcn@latest init https://wenderu00.github.io/mwds/r/marcio-tokens.json
+npx shadcn@latest init https://mwds.marciowendell.com.br/r/marcio-tokens.json
 ```
 
 Depois, um por componente ou bloco:
@@ -123,10 +123,10 @@ Todos os pares usados passam WCAG AA nos dois temas. A tabela completa está em 
 | `motion-provider`, `reveal`, `tilt`, `magnetic`, `scroll-progress`, `scramble-text`, `scene-canvas`, `dot-field`, `character-stage`, `character-sentinel` | ui | Movimento, fora do `marcio-ui` (ver acima) |
 | `login`, `not-found`, `dashboard`, `settings`, `landing`, `record-detail` | block | Telas prontas (ver abaixo) |
 | `admin-shell` | block | Casca de painel usada por `dashboard`, `settings` e `record-detail` |
-| `icons-base`, `icons-medieval`, `icon-<pacote>-<nome>` | item, component | Ícones autorais, um arquivo por ícone em `components/icons/` (ver [/icones](https://wenderu00.github.io/mwds/icones/)) |
+| `icons-base`, `icons-medieval`, `icon-<pacote>-<nome>` | item, component | Ícones autorais, um arquivo por ícone em `components/icons/` (ver [/icones](https://mwds.marciowendell.com.br/icones/)) |
 | `marcio-ui` | item | Todos os componentes |
 
-Cada página de componente traz quando usar e quando não usar, exemplos, props, teclado e notas de acessibilidade, além de um selo de status: **estável** (API firme), **beta** (pode mudar sem aviso de migração) ou **experimental** (pode sair). As páginas ficam em [https://wenderu00.github.io/mwds/componentes](https://wenderu00.github.io/mwds/componentes/). Telas completas de sistema estão em [/exemplos](https://wenderu00.github.io/mwds/exemplos/), e os blocos em [/blocos](https://wenderu00.github.io/mwds/blocos/).
+Cada página de componente traz quando usar e quando não usar, exemplos, props, teclado e notas de acessibilidade, além de um selo de status: **estável** (API firme), **beta** (pode mudar sem aviso de migração) ou **experimental** (pode sair). As páginas ficam em [https://mwds.marciowendell.com.br/componentes](https://mwds.marciowendell.com.br/componentes/). Telas completas de sistema estão em [/exemplos](https://mwds.marciowendell.com.br/exemplos/), e os blocos em [/blocos](https://mwds.marciowendell.com.br/blocos/).
 
 ### Blocos
 
@@ -145,7 +145,7 @@ npx shadcn@latest add @marcio/dashboard
 | `record-detail` | `app/projeto/page.tsx` | Detalhe de um registro com dados, histórico e ações. Dados de exemplo em `components/blocks/record-detail/data.ts` |
 | `landing` | `app/page.tsx` | Página no estilo do portfólio: Navbar, Hero, serviços, stack, projetos e rodapé. Conteúdo em `components/blocks/landing/data.ts` |
 
-Dashboard, Configurações e o detalhe de registro instalam também o `admin-shell`. Edite a lista `navigation` dele com as rotas do seu sistema. Os blocos usam toasts, então o `<Toaster />` precisa estar no layout raiz (ver [Primeiros passos](https://wenderu00.github.io/mwds/primeiros-passos/#tema)).
+Dashboard, Configurações e o detalhe de registro instalam também o `admin-shell`. Edite a lista `navigation` dele com as rotas do seu sistema. Os blocos usam toasts, então o `<Toaster />` precisa estar no layout raiz (ver [Primeiros passos](https://mwds.marciowendell.com.br/primeiros-passos/#tema)).
 
 ## Desenvolver o DS
 
@@ -198,19 +198,17 @@ As capturas de referência ficam em `e2e/__screenshots__/` e são geradas no con
 
 ## Publicar o registry
 
-O registry é o próprio site de documentação, exportado como site estático e publicado no GitHub Pages em `https://wenderu00.github.io/mwds`. Os itens ficam em `https://wenderu00.github.io/mwds/r/<item>.json`.
+O registry é o próprio site de documentação, exportado como site estático e servido na VPS em `https://mwds.marciowendell.com.br`. Os itens ficam em `https://mwds.marciowendell.com.br/r/<item>.json`.
 
-O workflow `.github/workflows/pages.yml` publica a cada push na `main` (ou manualmente, pela aba Actions). Depois do deploy, o job `release` cria o GitHub Release da versão, se ele ainda não existir. O workflow roda lint, typecheck e testes, instala o registry num app novo e faz o build com duas variáveis:
+O workflow `.github/workflows/docker.yml` constrói a imagem e atualiza a VPS a cada push na `main` (as rotas ficam no repo `wenderu00/vps`). O `.github/workflows/ci.yml` roda lint, typecheck, testes, e2e e instala o registry num app novo; no `main`, o job `release` cria o GitHub Release da versão, se ele ainda não existir. O build usa:
 
-- `BASE_PATH=/mwds`: o subcaminho do site no GitHub Pages;
-- `REGISTRY_URL=https://wenderu00.github.io/mwds`: a URL final, que entra nas dependências entre itens.
-
-Na primeira vez, ative o Pages em **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+- `REGISTRY_URL=https://mwds.marciowendell.com.br`: a URL final, que entra nas dependências entre itens;
+- `BASE_PATH`: só se o site morar num subcaminho (não é o caso na VPS).
 
 Para gerar o mesmo resultado localmente:
 
 ```bash
-BASE_PATH=/mwds REGISTRY_URL=https://wenderu00.github.io/mwds npm run build
+REGISTRY_URL=https://mwds.marciowendell.com.br npm run build
 ```
 
 O site sai em `out/`. Para publicar em outro host estático, ajuste as duas variáveis (sem `BASE_PATH` se o site ficar na raiz do domínio) e publique a pasta `out/`.
@@ -219,7 +217,7 @@ O `registry.json` versionado usa `http://localhost:3000`. Isso não importa para
 
 ## Versões
 
-O @mw/ui segue a semver, com uma versão para tokens, componentes e blocos juntos. Antes do 1.0, mudança que quebra compatibilidade sobe a versão do meio e sempre traz como migrar (ADR 0016). O histórico está no [CHANGELOG.md](CHANGELOG.md) e na página [Novidades](https://wenderu00.github.io/mwds/novidades/).
+O @mw/ui segue a semver, com uma versão para tokens, componentes e blocos juntos. Antes do 1.0, mudança que quebra compatibilidade sobe a versão do meio e sempre traz como migrar (ADR 0016). O histórico está no [CHANGELOG.md](CHANGELOG.md) e na página [Novidades](https://mwds.marciowendell.com.br/novidades/).
 
 Todo PR que muda o registry acrescenta a sua entrada no topo do CHANGELOG e sobe a versão no `package.json`; um teste garante que os dois concordam.
 

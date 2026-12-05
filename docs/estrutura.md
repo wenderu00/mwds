@@ -75,7 +75,7 @@ mwds/                              # equivale ao marcio-ui/ do prompt
 │   ├── estrutura.md
 │   └── adr/
 ├── .github/workflows/
-│   ├── pages.yml                  # lint, typecheck, testes, build, e2e e deploy no main
+│   ├── ci.yml                     # lint, typecheck, testes, build, e2e e release no main
 │   └── atualizar-capturas.yml     # regrava as capturas pelo rótulo atualizar-capturas
 ├── public/r/                      # saída do shadcn build
 ├── registry.json                  # gerado por build-registry.ts
