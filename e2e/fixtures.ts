@@ -7,6 +7,9 @@ const fixedNow = new Date("2026-10-24T12:00:00-03:00");
 export const test = base.extend({
   page: async ({ page }, provide) => {
     await page.clock.setFixedTime(fixedNow);
+    // O mapa de fundo do MapView vem do OpenFreeMap: nos testes fica sem rede, para não depender de
+    // serviço externo e as capturas não mudarem com o mapa.
+    await page.route(/tiles\.openfreemap\.org/, (route) => route.abort());
     await provide(page);
   },
 });

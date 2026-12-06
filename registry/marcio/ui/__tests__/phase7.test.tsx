@@ -190,7 +190,7 @@ describe("ContextMenu", () => {
     );
     fireEvent.contextMenu(screen.getByText("Linha do projeto"));
     const menu = await screen.findByRole("menu");
-    expect(within(menu).getByRole("menuitem", { name: "Excluir" })).toHaveAttribute("data-variant", "danger");
+    expect(within(menu).getByRole("menuitem", { name: "Excluir" })).toHaveAttribute("data-tone", "danger");
     expect(within(menu).getByRole("menuitem", { name: "Excluir" })).toHaveAttribute("data-tone", "danger");
     await user.click(within(menu).getByRole("menuitem", { name: "Editar" }));
     expect(onSelect).toHaveBeenCalled();

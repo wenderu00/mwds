@@ -1802,6 +1802,29 @@
       ]
     },
     {
+      "name": "map-view",
+      "type": "registry:ui",
+      "title": "MapView",
+      "description": "Mapa com zoom sobre o MapLibre e o OpenStreetMap, com traços em grupos, um grupo destacado em accent-line, tracejado para trechos estimados e fundo claro ou escuro pelo tema.",
+      "dependencies": [
+        "maplibre-gl@^6.21.0"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/marcio-tokens.json",
+        "http://localhost:3000/r/mw-tokens.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/marcio/ui/map-view.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "compostos"
+      ]
+    },
+    {
       "name": "masked-input",
       "type": "registry:ui",
       "title": "MaskedInput",
@@ -3274,6 +3297,7 @@
         "http://localhost:3000/r/label.json",
         "http://localhost:3000/r/link.json",
         "http://localhost:3000/r/logo-block.json",
+        "http://localhost:3000/r/map-view.json",
         "http://localhost:3000/r/masked-input.json",
         "http://localhost:3000/r/meter.json",
         "http://localhost:3000/r/multi-select.json",

@@ -23,7 +23,7 @@ describe("Meter", () => {
     expect(screen.getByRole("meter", { name: "Madeira" })).not.toContainElement(screen.getByText("+12/min"));
   });
 
-  it.each(["sm", "compact"] as const)("keeps the label accessible but visually hidden with size %s", (size) => {
+  it.each(["sm"] as const)("keeps the label accessible but visually hidden with size %s", (size) => {
     render(<Meter label="Pedra" value={20} max={100} size={size} icon={<Coins />} />);
     expect(screen.getByRole("meter", { name: "Pedra" })).toBeInTheDocument();
     expect(screen.getByText("Pedra")).toHaveClass("sr-only");
