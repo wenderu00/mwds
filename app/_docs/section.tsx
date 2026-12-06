@@ -38,7 +38,7 @@ export function FoundationSection({ id, index, kicker, title, intro, band = fals
 
 export function ThemePair({ children, className }: { children: (theme: Theme) => ReactNode; className?: string }) {
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {themes.map((theme) => (
         <div key={theme} data-theme={theme} className={cn("flex min-w-0 flex-col gap-6 rounded-card border border-line bg-ground p-6 text-ink", className)}>
           <div className="flex flex-wrap items-center justify-between gap-3">

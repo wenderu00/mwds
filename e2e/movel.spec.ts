@@ -17,6 +17,12 @@ for (const { name, path } of pages) {
   });
 }
 
+test("celular: a fundação não rola na horizontal", async ({ page }) => {
+  await open(page, "/");
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow, "as tabelas largas rolam dentro da própria caixa, não a página").toBeLessThanOrEqual(0);
+});
+
 test("celular: a navegação do AppShell abre num painel", async ({ page }) => {
   await open(page, "/dashboard/");
   await page.getByRole("button", { name: /menu/i }).first().click();
