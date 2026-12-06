@@ -1,13 +1,15 @@
 import { Badge } from "@/registry/marcio/ui/badge";
+import { CommandPaletteTrigger } from "@/registry/marcio/ui/command-palette";
 import { LogoBlock } from "@/registry/marcio/ui/logo-block";
 import { Navbar } from "@/registry/marcio/ui/navbar";
+import { ThemeToggle } from "@/registry/marcio/ui/theme-toggle";
 import { metaOf } from "../catalog-meta";
 import { type ComponentDoc } from "./shared";
 
 export const doc: ComponentDoc = {
   ...metaOf("navbar"),
   usage: {
-    use: ["Navegação principal de sites públicos e landing pages, com até seis links.", "Links para as seções de uma página longa, como no portfólio."],
+    use: ["Navegação principal de sites públicos e landing pages. Com seis ou mais links, recolha abaixo de xl.", "Links para as seções de uma página longa, como no portfólio."],
     avoid: ["Sistemas internos com muitas telas: use AppShell.", "Ações da página, como salvar: elas ficam no conteúdo, não na navegação."],
   },
   props: [
@@ -19,9 +21,10 @@ export const doc: ComponentDoc = {
     { name: "sticky", type: "boolean", default: "true", description: "Fixa no topo, na camada z-sticky." },
     {
       name: "collapseBelow",
-      type: '"md" | "lg"',
+      type: '"md" | "lg" | "xl"',
       default: '"md"',
-      description: "Largura abaixo da qual os links vão para o painel. Use lg quando links e ações não cabem juntos no tablet.",
+      description:
+        "Largura abaixo da qual os links vão para o painel. Use lg quando links e ações não cabem juntos no tablet, e xl com seis ou mais links, busca e seletor de tema, que não cabem juntos em 1024px.",
     },
   ],
   examples: [
@@ -75,6 +78,44 @@ export const doc: ComponentDoc = {
             { href: "#filosofia", label: "a filosofia" },
           ]}
           actions={<Badge tone="accent">12 XP</Badge>}
+        />
+      ),
+    },
+    {
+      title: "Muitos links, busca e tema: recolhidos abaixo de xl",
+      className: "w-full",
+      stacked: true,
+      code: `<Navbar\n  collapseBelow="xl"\n  brand={<LogoBlock asChild size="sm"><a href="#topo" aria-label="ON, Ônibus, início">ON</a></LogoBlock>}\n  links={[\n    { href: "#inicio", label: "Início", current: true },\n    { href: "#linhas", label: "Linhas" },\n    { href: "#trajeto", label: "Trajeto" },\n    { href: "#mapa", label: "Mapa" },\n    { href: "#ruas", label: "Ruas" },\n    { href: "#barra", label: "Barra" },\n    { href: "#sobre", label: "Sobre" },\n  ]}\n  actions={<><CommandPalette trigger={<CommandPaletteTrigger />}>…</CommandPalette><ThemeToggle className="hidden xl:inline-flex" /></>}\n  menuFooter={<ThemeToggle className="mt-6" />}\n/>`,
+      render: (theme) => (
+        <Navbar
+          sticky={false}
+          collapseBelow="xl"
+          className="w-full"
+          label={`Muitos links, exemplo no tema ${theme === "dark" ? "escuro" : "claro"}`}
+          menuLabel={`Menu com muitos links, exemplo no tema ${theme === "dark" ? "escuro" : "claro"}`}
+          brand={
+            <LogoBlock asChild size="sm">
+              <a href="#topo" aria-label="ON, Ônibus, início">
+                ON
+              </a>
+            </LogoBlock>
+          }
+          links={[
+            { href: "#inicio", label: "Início", current: true },
+            { href: "#linhas", label: "Linhas" },
+            { href: "#trajeto", label: "Trajeto" },
+            { href: "#mapa", label: "Mapa" },
+            { href: "#ruas", label: "Ruas" },
+            { href: "#barra", label: "Barra" },
+            { href: "#sobre", label: "Sobre" },
+          ]}
+          actions={
+            <>
+              <CommandPaletteTrigger label="Buscar" className="hidden sm:inline-flex" />
+              <ThemeToggle className="hidden xl:inline-flex" />
+            </>
+          }
+          menuFooter={<ThemeToggle className="mt-6" />}
         />
       ),
     },

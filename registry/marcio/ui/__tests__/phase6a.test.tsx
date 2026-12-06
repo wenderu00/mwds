@@ -229,7 +229,7 @@ describe("DropdownMenu", () => {
             </DropdownMenuSubContent>
           </DropdownMenuSub>
           <DropdownMenuSeparator />
-          <DropdownMenuItem variant="danger" onSelect={onDelete}>
+          <DropdownMenuItem tone="danger" onSelect={onDelete}>
             Excluir
           </DropdownMenuItem>
         </DropdownMenuContent>

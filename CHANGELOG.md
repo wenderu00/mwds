@@ -4,6 +4,31 @@ Todas as mudanças do @mw/ui, da mais nova para a mais antiga. O formato segue o
 
 Este arquivo também gera a página [Novidades](https://wenderu00.github.io/mwds/novidades/).
 
+## [0.23.0] - 2026-12-06
+
+### Novo
+
+- `MapView`: mapa com zoom sobre o MapLibre e o OpenStreetMap (fundo do OpenFreeMap, sem chave), com traços em grupos, um grupo destacado em `accent-line`, tracejado para trechos estimados, fundo claro ou escuro pelo tema e aviso quando não há internet ([ADR 0030](docs/adr/0030-mapa-sobre-o-maplibre.md)). Instale com `npx shadcn@latest add @marcio/map-view`.
+- `Navbar`: `collapseBelow="xl"`, para cabeçalhos com seis ou mais links, busca e seletor de tema, que não cabem juntos em 1024px.
+
+### Corrigido
+
+- `Kbd` e o botão do `CommandPalette` não encolhem mais quando o cabeçalho aperta. Antes, o "Ctrl K" quebrava em duas linhas e saía da caixa do botão.
+
+### Quebra compatibilidade
+
+- Saem os nomes antigos anunciados para a 0.23: `variant="danger"` em `DropdownMenuItem` e `ContextMenuItem`, e `size="compact"` no `Meter`. O atributo `data-variant` dos itens de menu também sai; use `data-tone`.
+
+**Como migrar**
+
+Troque o nome antigo pelo novo e, se algum CSS selecionava `[data-variant="danger"]` nos itens de menu, use `[data-tone="danger"]`. Nenhum projeto da conta usava os nomes antigos.
+
+```tsx
+<DropdownMenuItem tone="danger">Excluir</DropdownMenuItem>
+<ContextMenuItem tone="danger">Excluir</ContextMenuItem>
+<Meter size="sm" label="Uso" value={40} />
+```
+
 ## [0.22.2] - 2026-12-06
 
 ### Corrigido

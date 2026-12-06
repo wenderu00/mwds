@@ -615,6 +615,14 @@ export const componentMeta: ComponentMeta[] = [
     status: "beta",
   },
   {
+    slug: "map-view",
+    name: "MapView",
+    group: "compostos",
+    summary: "Mapa com zoom sobre o MapLibre e o OpenStreetMap, com traços em grupos, um grupo destacado em accent-line, tracejado para trechos estimados e fundo claro ou escuro pelo tema.",
+    file: "map-view.tsx",
+    status: "beta",
+  },
+  {
     slug: "tour",
     name: "Tour",
     group: "compostos",
