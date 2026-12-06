@@ -19,8 +19,18 @@ for (const { name, path } of pages) {
 
 test("celular: a fundação não rola na horizontal", async ({ page }) => {
   await open(page, "/");
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  expect(overflow, "as tabelas largas rolam dentro da própria caixa, não a página").toBeLessThanOrEqual(0);
+  const { overflow, offenders } = await page.evaluate(() => {
+    const root = document.documentElement;
+    const width = root.clientWidth;
+    const pastEdge = (el: Element | null) => !!el && el.getBoundingClientRect().right > width + 0.5;
+    // Só o elemento mais externo que passa da borda: dentro dele, tudo passa junto.
+    const offenders = [...document.body.querySelectorAll("*")]
+      .filter((el) => pastEdge(el) && !pastEdge(el.parentElement))
+      .slice(0, 10)
+      .map((el) => `#${el.closest("section")?.id ?? "?"} <${el.tagName.toLowerCase()} class="${el.getAttribute("class") ?? ""}"> right=${Math.round(el.getBoundingClientRect().right)}`);
+    return { overflow: root.scrollWidth - width, offenders };
+  });
+  expect(overflow, `as tabelas largas rolam dentro da própria caixa, não a página. Passam da borda:\n${offenders.join("\n")}`).toBeLessThanOrEqual(0);
 });
 
 test("celular: a navegação do AppShell abre num painel", async ({ page }) => {
