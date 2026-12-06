@@ -82,10 +82,11 @@ export const doc: ComponentDoc = {
       ),
     },
     {
-      title: "Muitos links, busca e tema: recolhidos abaixo de xl",
+      title: "Muitos links e busca: recolhidos abaixo de xl",
+      description: "O seletor de tema fica no painel; com sete links, ele só cabe ao lado da busca a partir de 1280px.",
       className: "w-full",
       stacked: true,
-      code: `<Navbar\n  collapseBelow="xl"\n  brand={<LogoBlock asChild size="sm"><a href="#topo" aria-label="ON, Ônibus, início">ON</a></LogoBlock>}\n  links={[\n    { href: "#inicio", label: "Início", current: true },\n    { href: "#linhas", label: "Linhas" },\n    { href: "#trajeto", label: "Trajeto" },\n    { href: "#mapa", label: "Mapa" },\n    { href: "#ruas", label: "Ruas" },\n    { href: "#barra", label: "Barra" },\n    { href: "#sobre", label: "Sobre" },\n  ]}\n  actions={<><CommandPalette trigger={<CommandPaletteTrigger />}>…</CommandPalette><ThemeToggle className="hidden xl:inline-flex" /></>}\n  menuFooter={<ThemeToggle className="mt-6" />}\n/>`,
+      code: `<Navbar\n  collapseBelow="xl"\n  brand={<LogoBlock asChild size="sm"><a href="#topo" aria-label="ON, Ônibus, início">ON</a></LogoBlock>}\n  links={[\n    { href: "#inicio", label: "Início", current: true },\n    { href: "#linhas", label: "Linhas" },\n    { href: "#trajeto", label: "Trajeto" },\n    { href: "#mapa", label: "Mapa" },\n    { href: "#ruas", label: "Ruas" },\n    { href: "#barra", label: "Barra" },\n    { href: "#sobre", label: "Sobre" },\n  ]}\n  actions={<CommandPalette trigger={<CommandPaletteTrigger />}>…</CommandPalette>}\n  menuFooter={<ThemeToggle className="mt-6" />}\n/>`,
       render: (theme) => (
         <Navbar
           sticky={false}
@@ -109,12 +110,7 @@ export const doc: ComponentDoc = {
             { href: "#barra", label: "Barra" },
             { href: "#sobre", label: "Sobre" },
           ]}
-          actions={
-            <>
-              <CommandPaletteTrigger label="Buscar" className="hidden sm:inline-flex" />
-              <ThemeToggle className="hidden xl:inline-flex" />
-            </>
-          }
+          actions={<CommandPaletteTrigger label="Buscar" className="hidden sm:inline-flex" />}
           menuFooter={<ThemeToggle className="mt-6" />}
         />
       ),
