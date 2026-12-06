@@ -18,19 +18,39 @@ for (const { name, path } of pages) {
 }
 
 test("celular: a fundação não rola na horizontal", async ({ page }) => {
-  await open(page, "/");
-  const { overflow, offenders } = await page.evaluate(() => {
-    const root = document.documentElement;
-    const width = root.clientWidth;
-    const pastEdge = (el: Element | null) => !!el && el.getBoundingClientRect().right > width + 0.5;
-    // Só o elemento mais externo que passa da borda: dentro dele, tudo passa junto.
-    const offenders = [...document.body.querySelectorAll("*")]
-      .filter((el) => pastEdge(el) && !pastEdge(el.parentElement))
-      .slice(0, 10)
-      .map((el) => `#${el.closest("section")?.id ?? "?"} <${el.tagName.toLowerCase()} class="${el.getAttribute("class") ?? ""}"> right=${Math.round(el.getBoundingClientRect().right)}`);
-    return { overflow: root.scrollWidth - width, offenders };
+  // Um elemento que passa da borda só por um instante, durante o carregamento, já alarga a
+  // página no celular, e ela não volta. Por isso o registro começa antes do primeiro quadro.
+  await page.addInitScript(() => {
+    const events: string[] = [];
+    (window as unknown as { __alargou: string[] }).__alargou = events;
+    const clipped = (el: Element) => {
+      for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        if (getComputedStyle(a).overflowX !== "visible") return true;
+      }
+      return false;
+    };
+    const tick = (time: number) => {
+      const root = document.documentElement;
+      const width = root.clientWidth;
+      if (document.body && root.scrollWidth > width && events.length < 3) {
+        const past = (el: Element | null) => !!el && el.getBoundingClientRect().right > width + 0.5;
+        const culprits = [...document.body.querySelectorAll("*")]
+          .filter((el) => past(el) && !past(el.parentElement) && getComputedStyle(el).position !== "fixed" && !clipped(el))
+          .slice(0, 5)
+          .map((el) => `<${el.tagName.toLowerCase()} class="${el.getAttribute("class") ?? ""}"> right=${Math.round(el.getBoundingClientRect().right)}`);
+        const line = `${Math.round(time)}ms scrollWidth=${root.scrollWidth}: ${culprits.join(" | ") || "(só fixed ou recortado)"}`;
+        if (events.at(-1)?.split(": ")[1] !== line.split(": ")[1]) events.push(line);
+      }
+      if (time < 8000) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   });
-  expect(overflow, `as tabelas largas rolam dentro da própria caixa, não a página. Passam da borda:\n${offenders.join("\n")}`).toBeLessThanOrEqual(0);
+  await open(page, "/");
+  const { overflow, events } = await page.evaluate(() => ({
+    overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    events: (window as unknown as { __alargou: string[] }).__alargou,
+  }));
+  expect(overflow, `as tabelas largas rolam dentro da própria caixa, não a página. A página alargou em:\n${events.join("\n")}`).toBeLessThanOrEqual(0);
 });
 
 test("celular: a navegação do AppShell abre num painel", async ({ page }) => {
