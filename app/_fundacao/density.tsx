@@ -92,7 +92,7 @@ export function DensitySection() {
           </div>
         )}
       </ThemePair>
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="flex flex-col gap-3">
           <CodeComment>valores</CodeComment>
           <SpecTable head={["data-density", "controle", "célula"]} rows={levels.map((level) => [level.density, level.control, level.cell])} />

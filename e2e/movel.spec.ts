@@ -17,6 +17,14 @@ for (const { name, path } of pages) {
   });
 }
 
+test("celular: a fundação não rola na horizontal", async ({ page }) => {
+  // Com movimento reduzido (o padrão destes testes), o TypingText do topo fica parado e
+  // precisa quebrar linha; as tabelas largas rolam dentro da própria caixa.
+  await open(page, "/");
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow, "a página não pode rolar na horizontal").toBeLessThanOrEqual(0);
+});
+
 test("celular: a navegação do AppShell abre num painel", async ({ page }) => {
   await open(page, "/dashboard/");
   await page.getByRole("button", { name: /menu/i }).first().click();

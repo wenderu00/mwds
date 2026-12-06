@@ -4,6 +4,12 @@ Todas as mudanças do @mw/ui, da mais nova para a mais antiga. O formato segue o
 
 Este arquivo também gera a página [Novidades](https://wenderu00.github.io/mwds/novidades/).
 
+## [0.22.2] - 2026-12-06
+
+### Corrigido
+
+- `TypingText` com movimento reduzido: o texto fica parado e agora quebra linha. Antes ele mantinha `white-space: nowrap` sem o `overflow: hidden` da animação, vazava da caixa e fazia a página rolar na horizontal no celular.
+
 ## [0.22.1] - 2026-10-30
 
 ### Corrigido

@@ -54,7 +54,7 @@ export function MotionSection() {
       }
     >
       <ThemePair>{() => <MotionDemo />}</ThemePair>
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="flex flex-col gap-3">
           <CodeComment>durações</CodeComment>
           <SpecTable head={["classe", "valor", "onde usar"]} rows={durations} />

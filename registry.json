@@ -489,9 +489,9 @@
         "@utility mw-typing": {
           "display": "inline-block",
           "max-width": "100%",
-          "white-space": "nowrap",
           "vertical-align": "bottom",
           "@media (prefers-reduced-motion: no-preference)": {
+            "white-space": "nowrap",
             "overflow": "hidden",
             "width": "calc(var(--mw-chars) * 1ch + 0.6ch)",
             "border-right": "0.6ch solid var(--color-accent-line)",
