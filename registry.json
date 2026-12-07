@@ -1149,6 +1149,26 @@
       ]
     },
     {
+      "name": "clarity",
+      "type": "registry:ui",
+      "title": "Clarity",
+      "description": "Microsoft Clarity no layout raiz: carrega só no domínio de produção, depois do load, e nunca nas rotas excluídas.",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/marcio-tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/marcio/ui/clarity.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "integracoes"
+      ],
+      "docs": "Coloque <Clarity id dominio /> uma vez no layout raiz, com o hostname de produção em dominio."
+    },
+    {
       "name": "code-comment",
       "type": "registry:ui",
       "title": "CodeComment",

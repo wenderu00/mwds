@@ -124,10 +124,11 @@ Os grupos e os metadados de cada página ficam em `app/_docs/catalog-meta.ts`; e
 
 - Identidade: Kicker, SectionTitle, CodeComment, LogoBlock, DotGrid, TypingText, GlitchText, Heading e Text (em `typography.tsx`)
 - Primitivos: Button, IconButton, Input, MaskedInput, CurrencyInput, NumberInput, Textarea, Label, Checkbox, Switch, Badge, Spinner, Link, RadioGroup, Avatar, Skeleton, Separator, ToggleGroup, Slider, Kbd, PasswordInput, SearchInput, ScrollArea
-- Compostos: Pagination, Popover, Command, Combobox, DropdownMenu, Breadcrumb, Alert, Sheet, Progress, FormField, Card, Select, Dialog, Accordion, Collapsible, Calendar, DatePicker, DateRangePicker, FileUpload, AlertDialog, Toast, Tabs, Table, DataTable, StatCard, Meter, IconTile, Stepper, FeatureGrid, Tooltip, MultiSelect, ContextMenu, DescriptionList, Timeline, Chart, Tour
+- Compostos: Pagination, Popover, Command, Combobox, DropdownMenu, Breadcrumb, Alert, Sheet, Progress, FormField, Card, Select, Dialog, Accordion, Collapsible, Calendar, DatePicker, DateRangePicker, FileUpload, AlertDialog, Toast, Tabs, Table, DataTable, StatCard, Meter, IconTile, Stepper, FeatureGrid, Tooltip, MultiSelect, ContextMenu, DescriptionList, Timeline, Chart, MapView, Tour
 - Padrões: CommandPalette, AppShell, Navbar, Hero, Footer, PageHeader, EmptyState, ThemeToggle
 - Movimento: MotionProvider, Reveal, Tilt, Magnetic, ScrollProgress, ScrambleText, SceneCanvas, DotField, CharacterStage, CharacterSentinel
+- Integrações: Clarity
 
-Os itens de Movimento ficam fora do `marcio-ui` e só entram por `add` ([ADR 0026](adr/0026-bibliotecas-de-movimento.md)).
+Os itens de Movimento e de Integrações ficam fora do `marcio-ui` e só entram por `add` ([ADR 0026](adr/0026-bibliotecas-de-movimento.md), [ADR 0031](adr/0031-clarity.md)).
 
 Seleção de texto, foco e o cursor piscando como classe utilitária (`mw-caret`) ficam em `tokens.css` como estilos base, sem componente.
