@@ -22,10 +22,21 @@ export default defineConfig({
     reducedMotion: "reduce",
   },
   projects: [
-    { name: "escuro", use: { colorScheme: "dark" }, testIgnore: /movel\.spec\.ts/ },
-    { name: "claro", use: { colorScheme: "light" }, testIgnore: /movel\.spec\.ts/ },
+    { name: "escuro", use: { colorScheme: "dark" }, testIgnore: [/movel\.spec\.ts/, /producao\.spec\.ts/] },
+    { name: "claro", use: { colorScheme: "light" }, testIgnore: [/movel\.spec\.ts/, /producao\.spec\.ts/] },
     // Largura de celular só para as telas de sistema; o resto do site já é testado nos dois temas.
     { name: "movel", use: { colorScheme: "dark", viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, testMatch: /movel\.spec\.ts/ },
+    // O domínio de produção apontado para o servidor local, para testar o que só roda em produção (o Clarity).
+    // Sem HTTPS: a atualização automática para HTTPS do Chrome fica desligada.
+    {
+      name: "producao",
+      testMatch: /producao\.spec\.ts/,
+      use: {
+        colorScheme: "light",
+        baseURL: `http://mwds.marciowendell.com.br:${port}`,
+        launchOptions: { args: ["--host-resolver-rules=MAP mwds.marciowendell.com.br 127.0.0.1", "--disable-features=HttpsUpgrades"] },
+      },
+    },
   ],
   webServer: {
     command: "tsx scripts/serve-out.ts",

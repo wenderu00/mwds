@@ -12,6 +12,12 @@ export function SiteFooter() {
         <NextLink href="/novidades" className="rounded-mark font-mono text-mono-xs text-accent-text underline-offset-4 hover:underline">
           o que mudou nesta versão
         </NextLink>
+        <div className="w-full">
+          <p className="max-w-prose text-sm text-ink-muted">
+            Este site não usa cookies. Usa o Microsoft Clarity, que registra cliques, rolagem e uma gravação da navegação, para entender como as
+            páginas são usadas; esses dados vão para a Microsoft.
+          </p>
+        </div>
       </div>
     </footer>
   );

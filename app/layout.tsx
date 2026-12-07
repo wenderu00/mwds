@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import type { ReactNode } from "react";
+import { Clarity } from "@/registry/marcio/ui/clarity";
 import { ThemeScript } from "@/registry/marcio/ui/theme-toggle";
 import { Toaster } from "@/registry/marcio/ui/toast";
 import { TooltipProvider } from "@/registry/marcio/ui/tooltip";
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <TooltipProvider>{children}</TooltipProvider>
         <Toaster />
+        <Clarity id="zphah2bsb0" dominio="mwds.marciowendell.com.br" />
       </body>
     </html>
   );
