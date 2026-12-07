@@ -63,7 +63,8 @@ run(app, "npx", "--yes", `shadcn@${shadcnVersion}`, "init", `${registry}/marcio-
 const config = JSON.parse(readFileSync(join(app, "components.json"), "utf8")) as { registries?: Record<string, string> };
 if (config.registries?.["@marcio"] !== `${registry}/{name}.json`) throw new Error(`components.json não aponta para ${registry}: ${JSON.stringify(config.registries)}`);
 
-run(app, "npx", "--yes", `shadcn@${shadcnVersion}`, "add", "@marcio/marcio-ui", "@marcio/marcio-strict", "@marcio/marcio-versao", ...blocks.map((block) => `@marcio/${block}`), "--yes", "--overwrite");
+// clarity fica fora do marcio-ui (Integrações), mas não tem dependências: entra aqui para passar pelo lint estrito e pelo build.
+run(app, "npx", "--yes", `shadcn@${shadcnVersion}`, "add", "@marcio/marcio-ui", "@marcio/marcio-strict", "@marcio/marcio-versao", "@marcio/clarity", ...blocks.map((block) => `@marcio/${block}`), "--yes", "--overwrite");
 
 const installed = (JSON.parse(readFileSync(join(app, "package.json"), "utf8")) as { dependencies: Record<string, string> }).dependencies;
 const expectedRange = manifest.dependencies["react-day-picker"];

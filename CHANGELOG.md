@@ -4,6 +4,12 @@ Todas as mudanças do @mw/ui, da mais nova para a mais antiga. O formato segue o
 
 Este arquivo também gera a página [Novidades](https://wenderu00.github.io/mwds/novidades/).
 
+## [0.24.0] - 2026-12-07
+
+### Novo
+
+- `Clarity`: Microsoft Clarity no layout raiz. Carrega só no domínio de produção (`dominio`), depois do load, e nunca nas rotas de `excluir`; ao entrar numa delas com o script rodando, a página recarrega sem ele ([ADR 0031](docs/adr/0031-clarity.md)). Fica num grupo novo, Integrações, fora do `marcio-ui`. Instale com `npx shadcn@latest add @marcio/clarity`.
+
 ## [0.23.0] - 2026-12-06
 
 ### Novo

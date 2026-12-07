@@ -124,10 +124,12 @@ const setupNotes: Record<string, string> = {
   tooltip: "Envolva a aplicação com <TooltipProvider> no layout raiz.",
   "theme-toggle": "Coloque <ThemeScript /> dentro do <head> do layout raiz e adicione suppressHydrationWarning no <html>.",
   "motion-provider": "Envolva o layout raiz com <MotionProvider> para que os motion.* do projeto respeitem o movimento reduzido e usem os tokens.",
+  clarity: "Coloque <Clarity id dominio /> uma vez no layout raiz, com o hostname de produção em dominio.",
 };
 
-// Movimento traz motion, pixi.js ou gsap: fica fora do marcio-ui e entra só por add.
-const optionalGroups = new Set(["movimento"]);
+// Movimento traz motion, pixi.js ou gsap; Integrações mandam dados para terceiros. Os dois ficam fora do
+// marcio-ui e entram só por add.
+const optionalGroups = new Set(["movimento", "integracoes"]);
 
 export function buildRegistry() {
   const uiFiles = readdirSync(join(root, "registry/marcio/ui"))

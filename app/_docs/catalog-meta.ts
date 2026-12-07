@@ -8,6 +8,7 @@ export const groups = [
   { id: "compostos", title: "Compostos", description: "Combinações prontas para formulários, sobreposições e dados." },
   { id: "padroes", title: "Padrões", description: "Blocos de tela que se repetem em todo sistema." },
   { id: "movimento", title: "Movimento", description: "Animação de interface, cenas em canvas e personagens. Opcionais, fora do marcio-ui." },
+  { id: "integracoes", title: "Integrações", description: "Serviços de terceiros, como analytics. Opcionais, fora do marcio-ui." },
 ] as const;
 
 export type DocGroup = (typeof groups)[number]["id"];
@@ -709,6 +710,14 @@ export const componentMeta: ComponentMeta[] = [
     summary: "Personagem de exemplo, uma sentinela de escudo, com as partes padronizadas e as poses parada, celebrar e dúvida.",
     file: "character-sentinel.tsx",
     status: "experimental",
+  },
+  {
+    slug: "clarity",
+    name: "Clarity",
+    group: "integracoes",
+    summary: "Microsoft Clarity no layout raiz: carrega só no domínio de produção, depois do load, e nunca nas rotas excluídas.",
+    file: "clarity.tsx",
+    status: "beta",
   },
 ];
 

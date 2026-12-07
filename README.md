@@ -121,10 +121,11 @@ Todos os pares usados passam WCAG AA nos dois temas. A tabela completa está em 
 | `form-field`, `card`, `select`, `combobox`, `calendar`, `date-picker`, `file-upload`, `accordion`, `collapsible`, `data-table`, `stat-card`, `meter`, `icon-tile`, `stepper`, `feature-grid`, `command`, `popover`, `dropdown-menu`, `dialog`, `alert-dialog`, `sheet`, `toast`, `alert`, `tabs`, `table`, `pagination`, `breadcrumb`, `progress`, `tooltip`, `tour`, `chart`, `map-view`, `context-menu`, `description-list`, `multi-select`, `timeline` | ui | Compostos |
 | `page-header`, `empty-state`, `theme-toggle`, `navbar`, `hero`, `footer`, `command-palette`, `app-shell` | ui | Padrões |
 | `motion-provider`, `reveal`, `tilt`, `magnetic`, `scroll-progress`, `scramble-text`, `scene-canvas`, `dot-field`, `character-stage`, `character-sentinel` | ui | Movimento, fora do `marcio-ui` (ver acima) |
+| `clarity` | ui | Integrações (Microsoft Clarity), fora do `marcio-ui` ([ADR 0031](docs/adr/0031-clarity.md)) |
 | `login`, `not-found`, `dashboard`, `settings`, `landing`, `record-detail` | block | Telas prontas (ver abaixo) |
 | `admin-shell` | block | Casca de painel usada por `dashboard`, `settings` e `record-detail` |
 | `icons-base`, `icons-medieval`, `icon-<pacote>-<nome>` | item, component | Ícones autorais, um arquivo por ícone em `components/icons/` (ver [/icones](https://mwds.marciowendell.com.br/icones/)) |
-| `marcio-ui` | item | Todos os componentes |
+| `marcio-ui` | item | Todos os componentes, menos Movimento e Integrações |
 
 Cada página de componente traz quando usar e quando não usar, exemplos, props, teclado e notas de acessibilidade, além de um selo de status: **estável** (API firme), **beta** (pode mudar sem aviso de migração) ou **experimental** (pode sair). As páginas ficam em [https://mwds.marciowendell.com.br/componentes](https://mwds.marciowendell.com.br/componentes/). Telas completas de sistema estão em [/exemplos](https://mwds.marciowendell.com.br/exemplos/), e os blocos em [/blocos](https://mwds.marciowendell.com.br/blocos/).
 
