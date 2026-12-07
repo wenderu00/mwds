@@ -25,8 +25,11 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "@mw/ui",
+  metadataBase: new URL("https://mwds.marciowendell.com.br"),
+  title: { default: "MWDS · @mw/ui", template: "%s · MWDS" },
   description: "Design system pessoal de Márcio Wendell: tokens, componentes e exemplos.",
+  openGraph: { type: "website", locale: "pt_BR", siteName: "MWDS · @mw/ui" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
