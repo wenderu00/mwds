@@ -21,7 +21,7 @@ Este arquivo também gera a página [Novidades](https://wenderu00.github.io/mwds
 
 **Como migrar**
 
-Troque o nome antigo pelo novo e, se algum CSS selecionava `[data-variant="danger"]` nos itens de menu, use `[data-tone="danger"]`. Nenhum projeto da conta usava os nomes antigos.
+Troque o nome antigo pelo novo e, se algum CSS selecionava `[data-variant="danger"]` nos itens de menu, use `[data-tone="danger"]`. Na conta, só o the-galadur usava um deles: `size="compact"` no Meter, repassado por uma variável, por isso a busca pelo texto literal não o achou.
 
 ```tsx
 <DropdownMenuItem tone="danger">Excluir</DropdownMenuItem>
