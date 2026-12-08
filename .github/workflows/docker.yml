@@ -21,7 +21,13 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    # Só o CI de um push na main deste repositório publica. O filtro branches: [main] olha apenas o
+    # nome da branch, e um PR de fork com uma branch chamada main também passaria por ele.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     env:
       # O commit que o CI aprovou (no workflow_dispatch, o da main).
